@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Panel de Visitas</title>
+</head>
+<body>
+
+<h2>Registrar Visita</h2>
+
+<form action="/guardar" method="post">
+
+Nombre del residente:<br>
+<input type="text" name="residente" required><br><br>
+
+Andador:<br>
+<input type="text" name="andador" required><br><br>
+
+Edificio:<br>
+<input type="text" name="edificio" required><br><br>
+
+Interior:<br>
+<input type="text" name="interior" required><br><br>
+
+Nombre del visitante:<br>
+<input type="text" name="visitante" required><br><br>
+
+Placas (opcional):<br>
+<input type="text" name="placas"><br><br>
+
+Motivo:<br>
+<input type="text" name="motivo" required><br><br>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+<hr>
+
+<h2>Visitas registradas</h2>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Residente</th>
+<th>Andador</th>
+<th>Edificio</th>
+<th>Interior</th>
+<th>Visitante</th>
+<th>Placas</th>
+<th>Motivo</th>
+<th>Eliminar</th>
+</tr>
+
+{% for v in visitas %}
+<tr>
+<td>{{v[0]}}</td>
+<td>{{v[1]}}</td>
+<td>{{v[2]}}</td>
+<td>{{v[3]}}</td>
+<td>{{v[4]}}</td>
+<td>{{v[5]}}</td>
+<td>{{v[6]}}</td>
+<td>{{v[7]}}</td>
+<td><a href="/eliminar/{{v[0]}}">Eliminar</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/logout">Cerrar sesión</a>
+
+</body>
+</html>
